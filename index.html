@@ -535,7 +535,8 @@
         </div>
       </div>
 
-      <form class="burgee-form" action="https://formspree.io/f/xkoqeeoe" method="POST" enctype="multipart/form-data" onsubmit="handleSubmit(event)">
+      <form class="burgee-form" action="https://gbr-submit.long-violet-0fc5.workers.dev" method="POST" enctype="multipart/form-data" onsubmit="handleSubmit(event)">
+<div style="position:absolute;left:-9999px;" aria-hidden="true"><label>Company <input type="text" name="hp_company" tabindex="-1" autocomplete="off" /></label></div>
 <div class="form-group full">
           <label for="club_name">Club Name *</label>
           <input type="text" id="club_name" name="club_name" required placeholder="e.g. Annapolis Yacht Club" />
@@ -557,7 +558,7 @@
           </div>
           <div class="form-group">
             <label for="year_founded">Year Founded</label>
-            <input type="number" id="year_founded" name="year_founded" placeholder="e.g. 1844" min="1600" max="2025" />
+            <input type="number" id="year_founded" name="year_founded" placeholder="e.g. 1844" min="1600" max="2026" />
           </div>
         </div>
         <div class="form-group full">
@@ -782,16 +783,18 @@
   function handleSubmit(e) {
     e.preventDefault();
     const form = e.target;
+    const btn = form.querySelector(".btn-submit");
     const data = new FormData(form);
-    fetch(form.action, { method:"POST", body:data, headers:{"Accept":"application/json"} })
+    btn.disabled = true;
+    fetch(form.action, { method:"POST", body:data })
       .then(r => {
-        if (r.ok) {
-          form.reset();
-          document.getElementById("form-success").style.display = "block";
-          setTimeout(() => document.getElementById("form-success").style.display = "none", 6000);
-        }
+        if (!r.ok) throw new Error("status " + r.status);
+        form.reset();
+        document.getElementById("form-success").style.display = "block";
+        setTimeout(() => document.getElementById("form-success").style.display = "none", 6000);
       })
-      .catch(() => alert("Something went wrong. Please email us directly at admin@burgeeregister.org"));
+      .catch(() => alert("Something went wrong. Please email us directly at admin@burgeeregister.org"))
+      .finally(() => { btn.disabled = false; });
   }
 
   loadData();
