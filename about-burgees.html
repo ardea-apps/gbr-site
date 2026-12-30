@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Burgees — Global Burgee Register</title>
+  <meta name="description" content="Learn about burgees — the distinctive flags of yacht clubs. Their history, symbolism, design principles, and how they are used on the water." />
+  <link rel="canonical" href="https://burgeeregister.org/about-burgees.html" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --navy:    #0a1628;
+      --deep:    #112240;
+      --mid:     #1a3a6b;
+      --accent:  #c8973a;
+      --accent2: #e8c96a;
+      --cream:   #f5f0e8;
+      --white:   #ffffff;
+      --text:    #1a1a2e;
+      --muted:   #6b7280;
+      --border:  #e2d9cc;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Source Sans 3', sans-serif; background: var(--cream); color: var(--text); }
+
+    /* ── MAIN NAV ── */
+    nav.main-nav {
+      background: var(--navy);
+      position: sticky; top: 0; z-index: 1000;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.3);
+    }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto;
+      padding: 0 24px;
+      display: flex; align-items: center;
+      height: 80px; gap: 32px;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; flex-shrink: 0; }
+    .nav-logo svg { width: 391px; height: auto; }
+    .nav-links { display: flex; gap: 4px; margin-left: auto; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.7);
+      text-decoration: none; font-size: 1.05rem; font-weight: 600;
+      padding: 10px 20px; border-radius: 6px;
+      transition: background 0.2s, color 0.2s; white-space: nowrap;
+    }
+    .nav-links a:hover { background: rgba(255,255,255,0.1); color: var(--white); }
+    .nav-links a.cta { background: var(--accent); color: var(--navy); margin-left: 8px; }
+    .nav-links a.cta:hover { background: var(--accent2); }
+
+    /* ── SUBNAV ── */
+    nav.sub-nav {
+      background: var(--deep);
+      border-bottom: 2px solid var(--accent);
+      position: sticky; top: 80px; z-index: 999;
+    }
+    .sub-nav-inner {
+      max-width: 1200px; margin: 0 auto;
+      padding: 0 24px;
+      display: flex; align-items: center; height: 44px; gap: 0;
+    }
+    .sub-nav-label {
+      font-size: 0.7rem; letter-spacing: 1.5px; text-transform: uppercase;
+      color: rgba(255,255,255,0.3); margin-right: 24px; white-space: nowrap;
+    }
+    .sub-nav-links { display: flex; gap: 0; }
+    .sub-nav-links a {
+      font-size: 0.78rem; color: rgba(255,255,255,0.55);
+      padding: 0 18px; height: 44px; display: flex; align-items: center;
+      text-decoration: none; letter-spacing: 0.3px;
+      border-bottom: 2px solid transparent; margin-bottom: -2px;
+      transition: color 0.2s, border-color 0.2s; white-space: nowrap;
+    }
+    .sub-nav-links a:hover { color: rgba(255,255,255,0.85); }
+    .sub-nav-links a.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+
+    /* ── HERO ── */
+    .page-hero {
+      background: var(--navy);
+      background-image:
+        radial-gradient(ellipse at 20% 60%, rgba(26,58,107,0.8) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 40%, rgba(200,151,58,0.12) 0%, transparent 50%);
+      color: var(--white);
+      padding: 52px 24px 48px;
+      position: relative; overflow: hidden;
+    }
+    .page-hero::before {
+      content: ''; position: absolute; inset: 0;
+      background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,0.02) 39px, rgba(255,255,255,0.02) 40px),
+        repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,0.02) 39px, rgba(255,255,255,0.02) 40px);
+    }
+    .page-hero::after {
+      content: ''; display: block; height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent));
+      position: absolute; bottom: 0; left: 0; right: 0;
+    }
+    .page-hero-inner { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+    .page-hero-eyebrow {
+      font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 16px; font-weight: 600;
+    }
+    .page-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 900; line-height: 1.15; margin-bottom: 14px;
+    }
+    .page-hero p {
+      font-size: 1rem; line-height: 1.65;
+      color: rgba(255,255,255,0.72); max-width: 580px;
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 64px 24px; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.78rem; letter-spacing: 2.5px; text-transform: uppercase;
+      color: var(--accent); font-weight: 600; margin-bottom: 8px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      font-weight: 700; color: var(--navy);
+      margin-bottom: 16px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .section-title::after {
+      content: ''; flex: 1; height: 1px;
+      background: linear-gradient(90deg, var(--accent), transparent); margin-left: 16px;
+    }
+    .section-title.w { color: var(--white); }
+    .section-lead { font-size: 1.05rem; color: var(--muted); line-height: 1.75; max-width: 700px; margin-bottom: 36px; }
+    .section-lead.w { color: rgba(255,255,255,0.72); }
+
+    /* ── SYMBOL SECTION ── */
+    #symbol { background: var(--white); scroll-margin-top: 130px; }
+    .symbol-grid { display: grid; grid-template-columns: 1fr 420px; gap: 56px; align-items: start; }
+    .body-p { font-size: 1rem; line-height: 1.8; color: var(--muted); margin-bottom: 1.1rem; }
+
+    /* ── WHERE SECTION ── */
+    #where { background: var(--navy); scroll-margin-top: 130px; }
+    .use-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-top: 8px; }
+    .use-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px; padding: 24px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .use-card:hover { background: rgba(255,255,255,0.08); border-color: rgba(200,151,58,0.35); }
+    .use-card-icon { font-size: 24px; margin-bottom: 12px; }
+    .use-card h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem; font-weight: 700; color: var(--white);
+      margin-bottom: 10px;
+    }
+    .use-card p { font-size: 0.92rem; line-height: 1.7; color: rgba(255,255,255,0.6); }
+
+    /* ── DESIGN SECTION ── */
+    #design { background: var(--cream); scroll-margin-top: 130px; }
+    .design-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 8px; }
+    .design-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 22px;
+      border-top: 3px solid var(--accent);
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .design-card:hover { box-shadow: 0 4px 20px rgba(10,22,40,0.1); transform: translateY(-2px); }
+    .design-card h5 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; font-weight: 700; color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .design-card p { font-size: 0.88rem; line-height: 1.65; color: var(--muted); }
+
+    /* ── FOOTER ── */
+    footer { background: var(--navy); color: rgba(255,255,255,0.45); padding: 40px 24px; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+    .footer-logo { opacity: 0.85; }
+    .footer-logo svg { width: 340px; height: auto; }
+    .footer-text { font-size: 0.95rem; line-height: 1.8; text-align: right; }
+    .footer-text a { color: var(--accent); text-decoration: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .symbol-grid { grid-template-columns: 1fr; }
+      .symbol-svg { display: none; }
+    }
+    @media (max-width: 768px) {
+      .nav-inner { flex-direction: column; align-items: flex-start; gap: 8px; padding: 10px 16px; height: auto; }
+      .nav-logo svg { width: 253px; }
+      .nav-links { width: 100%; justify-content: space-between; }
+      .nav-links a { padding: 6px 10px; font-size: 0.82rem; }
+      .sub-nav-label { display: none; }
+      .sub-nav-links a { padding: 0 12px; font-size: 0.72rem; }
+      nav.sub-nav { top: 0; }
+      #symbol, #where, #design { scroll-margin-top: 100px; }
+      .footer-inner { flex-direction: column; }
+      .footer-text { text-align: left; }
+      .footer-logo svg { width: 240px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ MAIN NAV ══════════════════════════════════════════════════ -->
+<nav class="main-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo" aria-label="Global Burgee Register">
+      <svg viewBox="0 0 480 72" xmlns="http://www.w3.org/2000/svg">
+        <line x1="18" y1="10" x2="18" y2="62" stroke="#BA7517" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="18" cy="10" r="2.5" fill="#EF9F27"/>
+        <clipPath id="nc"><path d="M18 18 L82 30 L70 36 L82 42 L18 54 Z"/></clipPath>
+        <path d="M18 18 L82 30 L70 36 L82 42 L18 54 Z" fill="#185FA5"/>
+        <rect x="18" y="31" width="65" height="11" fill="white" opacity="0.9" clip-path="url(#nc)"/>
+        <text x="48" y="38" text-anchor="middle" dominant-baseline="central" font-size="9" fill="#185FA5">⚓</text>
+        <line x1="96" y1="18" x2="96" y2="54" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+        <text x="108" y="28" font-family="Georgia,serif" font-size="20" font-weight="700" fill="white" dominant-baseline="central">Global Burgee Register</text>
+        <line x1="108" y1="44" x2="478" y2="44" stroke="#EF9F27" stroke-width="0.8"/>
+        <text x="108" y="58" font-family="Georgia,serif" font-size="10" letter-spacing="2.5" fill="rgba(255,255,255,0.65)" dominant-baseline="central">INTERNATIONAL YACHT CLUB DIRECTORY</text>
+      </svg>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#catalog-section">Register</a></li>
+      <li><a href="index.html#submit">Submit</a></li>
+      <li><a href="index.html#submit" class="cta">Submit Burgee</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ══ SUBNAV ════════════════════════════════════════════════════ -->
+<nav class="sub-nav">
+  <div class="sub-nav-inner">
+    <span class="sub-nav-label">About Burgees</span>
+    <div class="sub-nav-links">
+      <a href="#symbol" class="active" id="nav-symbol">Symbol &amp; Tradition</a>
+      <a href="#where" id="nav-where">Where Burgees Are Used</a>
+      <a href="#design" id="nav-design">Design Principles</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ══ HERO ══════════════════════════════════════════════════════ -->
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <h1>Burgees — Symbol, Tradition &amp; Use</h1>
+    <p>The distinctive flags of yacht clubs have served as markers of identity, affiliation, and belonging on the water for centuries. This is their story.</p>
+  </div>
+</div>
+
+<!-- ══ SYMBOL & TRADITION ════════════════════════════════════════ -->
+<section id="symbol">
+  <div class="section-inner">
+    <div class="symbol-grid">
+      <div>
+        <div class="section-label">Symbol &amp; Tradition</div>
+        <h2 class="section-title">What Is a Burgee?</h2>
+        <p class="body-p">A burgee is a small flag that identifies a yacht club or maritime organization. Typically flown from the masthead of a sailboat, each bears a distinct design unique to its club or institution.</p>
+        <p class="body-p">On the water, a burgee allows immediate recognition of affiliation. Experienced sailors can often identify a club — and sometimes its location — simply by the burgee being flown. These symbols form a visual language within the maritime community, enabling recognition across geographies and generations.</p>
+        <p class="body-p">Burgees are not merely decorative objects. They function as symbols of affiliation, markers of identity and recognition, and carriers of history and continuity — connecting present-day sailors with the traditions of the organizations they represent.</p>
+        <p class="body-p">The word <em>burgee</em> has been in use since at least the 18th century, though its precise etymology remains debated. What is certain is that the tradition of clubs adopting distinctive pennants grew alongside the formalization of yacht clubs in Britain and Ireland in the early 19th century, spreading rapidly to North America, Australasia, and beyond.</p>
+      </div>
+      <div class="symbol-svg">
+        <svg viewBox="0 0 300 340" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <clipPath id="clip1"><polygon points="28,44 222,92 28,140"/></clipPath>
+            <clipPath id="clip2"><polygon points="28,178 222,210 200,226 222,242 28,274"/></clipPath>
+          </defs>
+          <rect x="4" y="4" width="292" height="332" rx="3"
+                fill="rgba(10,22,40,0.04)" stroke="#e2d9cc" stroke-width="1"/>
+          <text x="150" y="26" font-family="Georgia,serif" font-size="8"
+                fill="#c8973a" text-anchor="middle" letter-spacing="2.5" opacity=".8">EXAMPLE BURGEES</text>
+          <line x1="28" y1="40" x2="28" y2="148" stroke="#8b6e45" stroke-width="3"/>
+          <polygon points="28,44 222,92 28,140" fill="#0a1628"/>
+          <g clip-path="url(#clip1)">
+            <line x1="0" y1="92" x2="240" y2="92" stroke="#c8973a" stroke-width="5"/>
+            <line x1="82" y1="0" x2="82" y2="200" stroke="#c8973a" stroke-width="5"/>
+          </g>
+          <polygon points="28,44 222,92 28,140" fill="none" stroke="rgba(200,151,58,0.3)" stroke-width="0.8"/>
+          <text x="130" y="162" font-family="Georgia,serif" font-size="8"
+                fill="#9a8060" text-anchor="middle" letter-spacing="1.2">Triangular · Navy · Gold Cross</text>
+          <line x1="28" y1="172" x2="272" y2="172" stroke="rgba(200,151,58,0.18)" stroke-width="0.8"/>
+          <line x1="28" y1="174" x2="28" y2="282" stroke="#8b6e45" stroke-width="3"/>
+          <polygon points="28,178 222,210 200,226 222,242 28,274" fill="#8b1e1e"/>
+          <g clip-path="url(#clip2)">
+            <line x1="28" y1="178" x2="222" y2="274" stroke="#f5f0e8" stroke-width="28"/>
+          </g>
+          <polygon points="28,178 222,210 200,226 222,242 28,274" fill="none" stroke="rgba(146,32,32,0.3)" stroke-width="0.8"/>
+          <text x="130" y="294" font-family="Georgia,serif" font-size="8"
+                fill="#9a8060" text-anchor="middle" letter-spacing="1.2">Swallowtail · Red · White Diagonal</text>
+          <line x1="28" y1="308" x2="272" y2="308" stroke="rgba(200,151,58,0.18)" stroke-width="0.8"/>
+          <text x="150" y="324" font-family="Georgia,serif" font-size="6.5"
+                fill="rgba(200,151,58,0.45)" text-anchor="middle" letter-spacing="2">GLOBAL BURGEE REGISTER</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WHERE BURGEES ARE USED ════════════════════════════════════ -->
+<section id="where">
+  <div class="section-inner">
+    <div class="section-label" style="color:var(--accent2);">Where &amp; How</div>
+    <h2 class="section-title w">Where Burgees Are Used</h2>
+    <p class="section-lead w">From mastheads to clubhouses, burgees appear wherever sailors gather and identify themselves.</p>
+    <div class="use-grid">
+      <div class="use-card">
+        <div class="use-card-icon">⛵</div>
+        <h4>On Boats</h4>
+        <p>On sailboats, the burgee is traditionally flown at the top of the mast — the most prominent position on the vessel, ensuring visibility at distance. Alternatively, it can be flown on a small halyard at the starboard spreader. On powerboats, it typically flies from a bow staff or the highest practical point.</p>
+      </div>
+      <div class="use-card">
+        <div class="use-card-icon">🏛️</div>
+        <h4>Club Flagpoles</h4>
+        <p>Yacht clubs fly their burgee prominently at the clubhouse — often alongside national ensigns and signal flags. The club burgee marks the organization's home territory and signals its identity to anyone approaching by water or land.</p>
+      </div>
+      <div class="use-card">
+        <div class="use-card-icon">🤝</div>
+        <h4>Club Gatherings &amp; Exchanges</h4>
+        <p>A cherished maritime tradition: when a visiting sailor arrives at a foreign yacht club, they may present their home club's burgee as a gesture of fellowship. Many clubs maintain collections of burgees received from visiting vessels — a living record of international maritime community.</p>
+      </div>
+      <div class="use-card">
+        <div class="use-card-icon">🔑</div>
+        <h4>Reciprocity &amp; Recognition</h4>
+        <p>Many yacht clubs extend reciprocal privileges to members of recognized peer clubs. A burgee — or simply the ability to identify one — serves as an informal credential, enabling sailors to access facilities, moorings, and hospitality when far from home waters.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ DESIGN PRINCIPLES ════════════════════════════════════════ -->
+<section id="design">
+  <div class="section-inner">
+    <div class="section-label">Design Standards</div>
+    <h2 class="section-title">Burgee Design Principles</h2>
+    <p class="section-lead">Effective burgees share characteristics refined over centuries of maritime use. Good design balances tradition with instant recognizability at sea.</p>
+    <div class="design-grid">
+      <div class="design-card">
+        <h5>Simplicity</h5>
+        <p>Clear, minimal elements readable at distance and small scale. Complexity is the enemy of recognition at sea.</p>
+      </div>
+      <div class="design-card">
+        <h5>Distinctiveness</h5>
+        <p>Unambiguous among nearby clubs; no risk of confusion at sea. Each design should be uniquely identifiable.</p>
+      </div>
+      <div class="design-card">
+        <h5>Visibility</h5>
+        <p>Strong contrast between field and charge, legible even in motion and at a distance in changing light.</p>
+      </div>
+      <div class="design-card">
+        <h5>Proportion</h5>
+        <p>Typically ~1.5:1 (length to height), reflecting traditional vexillological practice and practical flying.</p>
+      </div>
+      <div class="design-card">
+        <h5>Symbolism</h5>
+        <p>Maritime or local references anchoring the design to place and tradition — anchors, stars, local fauna.</p>
+      </div>
+      <div class="design-card">
+        <h5>Continuity</h5>
+        <p>Stable over time; not subject to frequent redesign or rebranding. A burgee should outlast its designer.</p>
+      </div>
+      <div class="design-card">
+        <h5>Minimal Text</h5>
+        <p>Symbols and geometry preferred over initials or words. Letters are difficult to read at distance and in wind.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ════════════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <svg viewBox="0 0 480 72" xmlns="http://www.w3.org/2000/svg">
+        <line x1="18" y1="10" x2="18" y2="62" stroke="#BA7517" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="18" cy="10" r="2.5" fill="#EF9F27"/>
+        <clipPath id="fc2"><path d="M18 18 L82 30 L70 36 L82 42 L18 54 Z"/></clipPath>
+        <path d="M18 18 L82 30 L70 36 L82 42 L18 54 Z" fill="#185FA5" opacity="0.7"/>
+        <rect x="18" y="31" width="65" height="11" fill="white" opacity="0.5" clip-path="url(#fc2)"/>
+        <text x="48" y="38" text-anchor="middle" dominant-baseline="central" font-size="9" fill="#185FA5">⚓</text>
+        <text x="108" y="28" font-family="Georgia,serif" font-size="20" font-weight="700" fill="rgba(255,255,255,0.75)" dominant-baseline="central">Global Burgee Register</text>
+        <line x1="108" y1="44" x2="478" y2="44" stroke="#BA7517" stroke-width="0.8" opacity="0.5"/>
+        <text x="108" y="58" font-family="Georgia,serif" font-size="10" letter-spacing="2.5" fill="rgba(255,255,255,0.45)" dominant-baseline="central">INTERNATIONAL YACHT CLUB DIRECTORY</text>
+      </svg>
+    </div>
+    <div class="footer-text">
+      <p>Non-commercial archive · <a href="mailto:info@burgeeregister.org">info@burgeeregister.org</a></p>
+      <p style="margin-top:4px;">© 2025 burgeeregister.org · All burgee images remain property of their respective clubs.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const sections = ['symbol','where','design'];
+  const navLinks = {
+    symbol: document.getElementById('nav-symbol'),
+    where:  document.getElementById('nav-where'),
+    design: document.getElementById('nav-design'),
+  };
+
+  function setActive(id) {
+    sections.forEach(s => navLinks[s].classList.remove('active'));
+    if (navLinks[id]) navLinks[id].classList.add('active');
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) observer.observe(el);
+  });
+</script>
+</body>
+</html>

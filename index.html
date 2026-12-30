@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Primary SEO -->
+  <title>Global Burgee Register — International Yacht Club Burgee Directory</title>
+  <meta name="description" content="Free searchable directory of 3,000+ yacht club burgees from 75+ countries worldwide. Browse, identify and submit burgees from sailing clubs around the globe." />
+  <meta name="keywords" content="yacht club burgee, burgee directory, sailing club flags, international yacht clubs, burgee identification, yacht club pennant" />
+  <meta name="author" content="Global Burgee Register" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://burgeeregister.org/" />
+
+  <!-- Sitemap reference -->
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/favicon.png" />
+
+  <!-- Open Graph (for social media sharing) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://burgeeregister.org/" />
+  <meta property="og:title" content="Global Burgee Register — International Yacht Club Burgee Directory" />
+  <meta property="og:description" content="Free searchable directory of 3,000+ yacht club burgees from 75+ countries worldwide. Browse, identify and submit burgees." />
+  <meta property="og:image" content="https://burgeeregister.org/gbr_logo.svg" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Global Burgee Register" />
+  <meta name="twitter:description" content="Free searchable directory of 3,000+ yacht club burgees from 75+ countries worldwide." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --navy:      #0a1628;
+      --deep:      #112240;
+      --mid:       #1a3a6b;
+      --accent:    #c8973a;
+      --accent2:   #e8c96a;
+      --cream:     #f5f0e8;
+      --white:     #ffffff;
+      --text:      #1a1a2e;
+      --muted:     #6b7280;
+      --border:    #e2d9cc;
+      --card:      #ffffff;
+      --shadow:    0 2px 12px rgba(10,22,40,0.10);
+      --shadow-lg: 0 8px 32px rgba(10,22,40,0.18);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Source Sans 3', sans-serif; background: var(--cream); color: var(--text); }
+    #about, #catalog-section, #submit { scroll-margin-top: 120px; }
+
+    /* ── CONTACT BAR ── */
+    .contact-bar {
+      background: var(--accent);
+      padding: 8px 24px;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--navy);
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+    .contact-bar a { color: var(--navy); font-weight: 700; text-decoration: underline; }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--navy);
+      position: sticky; top: 0; z-index: 1000;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.3);
+    }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto;
+      padding: 0 24px;
+      display: flex; align-items: center;
+      height: 80px; gap: 32px;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; flex-shrink: 0; }
+    .nav-logo svg { width: 391px; height: auto; }
+    .nav-links { display: flex; gap: 4px; margin-left: auto; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.7);
+      text-decoration: none; font-size: 1.05rem; font-weight: 600;
+      padding: 10px 20px; border-radius: 6px;
+      transition: background 0.2s, color 0.2s; white-space: nowrap;
+    }
+    .nav-links a:hover { background: rgba(255,255,255,0.1); color: var(--white); }
+    .nav-links a.cta { background: var(--accent); color: var(--navy); margin-left: 8px; }
+    .nav-links a.cta:hover { background: var(--accent2); }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--navy);
+      background-image:
+        radial-gradient(ellipse at 20% 60%, rgba(26,58,107,0.8) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 40%, rgba(200,151,58,0.12) 0%, transparent 50%);
+      color: var(--white);
+      padding: 36px 24px 32px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,0.02) 39px, rgba(255,255,255,0.02) 40px),
+        repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,0.02) 39px, rgba(255,255,255,0.02) 40px);
+    }
+    .hero::after {
+      content: ''; display: block; height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent));
+      position: absolute; bottom: 0; left: 0; right: 0;
+    }
+    .hero-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 48px;
+      position: relative; z-index: 1;
+    }
+    .hero-text { flex: 1; }
+    .hero-eyebrow {
+      font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 16px; font-weight: 600;
+    }
+    .hero-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 900; line-height: 1.15; margin-bottom: 14px;
+    }
+    .hero-text h1 em { font-style: italic; color: var(--accent); }
+    .hero-text p {
+      font-size: 0.95rem; line-height: 1.6;
+      color: rgba(255,255,255,0.72); max-width: 540px; margin-bottom: 18px;
+    }
+    .hero-stats {
+      display: flex; flex-direction: row; gap: 32px; flex-wrap: wrap;
+      flex-shrink: 0; padding-left: 40px; align-items: center;
+    }
+    .stat { border-left: 2px solid var(--accent); padding-left: 14px; }
+    .stat-n {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 700; color: var(--accent); line-height: 1;
+    }
+    .stat-l { font-size: 0.78rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+    .hero-emblem { display: none; }
+
+    /* ── SECTIONS ── */
+    section { padding: 64px 24px; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+    .section-header { margin-bottom: 36px; }
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700; color: var(--navy);
+      display: flex; align-items: center; gap: 12px;
+    }
+    .section-header h2::after {
+      content: ''; flex: 1; height: 1px;
+      background: linear-gradient(90deg, var(--accent), transparent); margin-left: 16px;
+    }
+    .section-header p { margin-top: 10px; color: var(--muted); font-size: 1rem; }
+
+    /* ── ABOUT ── */
+    #about { background: var(--white); padding-top: 40px; padding-bottom: 40px; }
+    .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; }
+    .about-card { background: var(--cream); border-radius: 12px; padding: 28px; border: 1px solid var(--border); }
+    .about-card-icon { font-size: 28px; margin-bottom: 12px; }
+    .about-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+    .about-card p { font-size: 0.92rem; line-height: 1.6; color: var(--muted); }
+
+    /* ── CONTROLS ── */
+    #catalog-section { background: var(--cream); padding-top: 32px; }
+    .controls {
+      background: var(--deep); border-radius: 12px; padding: 16px 20px;
+      display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+      margin-bottom: 24px; box-shadow: var(--shadow); position: relative; z-index: 1;
+    }
+    .search-wrap { position: relative; flex: 1; min-width: 180px; }
+    .search-wrap svg {
+      position: absolute; left: 12px; top: 50%;
+      transform: translateY(-50%); color: rgba(255,255,255,0.4); pointer-events: none;
+    }
+    input#search {
+      width: 100%; padding: 10px 12px 10px 40px;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 8px; color: var(--white);
+      font-family: 'Source Sans 3', sans-serif; font-size: 0.92rem; outline: none;
+      transition: border-color 0.2s;
+    }
+    input#search::placeholder { color: rgba(255,255,255,0.35); }
+    input#search:focus { border-color: var(--accent); }
+    select {
+      padding: 10px 32px 10px 12px;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 8px; color: var(--white);
+      font-family: 'Source Sans 3', sans-serif; font-size: 0.88rem; outline: none; cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='rgba(255,255,255,0.4)' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 10px center;
+      transition: border-color 0.2s;
+    }
+    select:focus { border-color: var(--accent); }
+    select option { background: var(--deep); color: var(--white); }
+    .view-toggle { display: flex; gap: 3px; background: rgba(255,255,255,0.08); border-radius: 8px; padding: 3px; }
+    .view-btn {
+      background: none; border: none; color: rgba(255,255,255,0.4);
+      padding: 6px 10px; border-radius: 6px; cursor: pointer; font-size: 16px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .view-btn.active { background: var(--accent); color: var(--navy); }
+    #results-count { color: rgba(255,255,255,0.85); font-size: 0.82rem; white-space: nowrap; }
+
+    /* ── ALPHA NAV ── */
+    .alpha-nav { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 20px; position: relative; z-index: 1; }
+    .alpha-btn {
+      padding: 4px 9px; background: var(--white); border: 1px solid var(--border);
+      border-radius: 6px; font-size: 0.8rem; font-weight: 600; color: var(--mid);
+      cursor: pointer; transition: background 0.15s, color 0.15s;
+    }
+    .alpha-btn:hover, .alpha-btn.active { background: var(--navy); border-color: var(--navy); color: var(--white); }
+
+    /* ── CATALOG GRID ── */
+    #catalog.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 18px; }
+    .club-card {
+      background: var(--card); border-radius: 12px; border: 1px solid var(--border);
+      overflow: visible; transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      cursor: default; display: flex; flex-direction: column;
+    }
+    .club-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--accent); }
+    .card-flag {
+      background: linear-gradient(135deg, #e8eef7 0%, #d0daea 100%);
+      height: 120px; display: flex; align-items: center; justify-content: center;
+      padding: 14px; position: relative; overflow: hidden;
+    }
+    .card-flag::before {
+      content: ''; position: absolute; inset: 0;
+      background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.3) 10px, rgba(255,255,255,0.3) 11px);
+    }
+    .card-flag img {
+      max-width: 100%; max-height: 100%; object-fit: contain;
+      position: relative; z-index: 1; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.15));
+    }
+    .card-flag .no-img { font-size: 38px; position: relative; z-index: 1; opacity: 0.35; }
+    .card-body { padding: 12px 14px; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+    .card-name { font-family: 'Playfair Display', serif; font-size: 0.88rem; font-weight: 700; line-height: 1.3; color: var(--navy); }
+    .card-location { font-size: 0.75rem; color: var(--muted); }
+    .card-link { margin-top: auto; padding-top: 8px; }
+    .card-link a { font-size: 0.75rem; color: var(--mid); text-decoration: none; font-weight: 600; transition: color 0.15s; }
+    .card-link a:hover { color: var(--accent); }
+    .card-year { font-size: 0.75rem; color: var(--muted); min-height: 1.1rem; }
+    .card-credit { font-size: 0.68rem; color: var(--muted); opacity: 0.6; margin-top: auto; padding-top: 4px; }
+
+    /* ── IMAGE PROTECTION ── */
+    .card-flag, .list-flag { user-select: none; -webkit-user-select: none; }
+    .wm {
+      position: absolute; bottom: 6px; left: 0; right: 0;
+      text-align: center; font-size: 11px; color: rgba(255,255,255,1);
+      font-weight: 600; letter-spacing: 0.5px; pointer-events: none; z-index: 10;
+      opacity: 0; transition: opacity 0.2s;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+    }
+    .club-card:hover .wm { opacity: 1; }
+    .burgee-img { pointer-events: none; -webkit-user-drag: none; user-drag: none; }
+
+    /* ── LIST VIEW ── */
+    #catalog.list { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--card); }
+    .list-row { display: flex; align-items: center; gap: 14px; padding: 10px 18px; border-bottom: 1px solid var(--border); transition: background 0.15s; }
+    .list-row:last-child { border-bottom: none; }
+    .list-row:hover { background: #faf7f2; }
+    .list-flag { width: 52px; height: 34px; display: flex; align-items: center; justify-content: center; background: #e8eef7; border-radius: 4px; flex-shrink: 0; overflow: hidden; }
+    .list-flag img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .list-flag .no-img-sm { font-size: 18px; opacity: 0.4; }
+    .list-name { flex: 1; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 0.92rem; color: var(--navy); }
+    .list-location { color: var(--muted); font-size: 0.82rem; width: 180px; flex-shrink: 0; }
+    .list-country  { color: var(--muted); font-size: 0.8rem;  width: 120px; flex-shrink: 0; }
+    .list-website a { font-size: 0.8rem; color: var(--mid); text-decoration: none; font-weight: 600; }
+    .list-website a:hover { color: var(--accent); }
+
+    /* ── LOADING / EMPTY ── */
+    #loading { text-align: center; padding: 60px 24px; color: var(--muted); }
+    .spinner { display: inline-block; width: 36px; height: 36px; border: 3px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; margin-bottom: 14px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    #empty-state { display: none; text-align: center; padding: 60px 24px; color: var(--muted); }
+    #empty-state .empty-icon { font-size: 40px; margin-bottom: 12px; }
+
+    /* ── SUBMIT ── */
+    #submit { background: var(--white); }
+    .submit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    .submit-intro h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--navy); margin-bottom: 14px; }
+    .submit-intro p { font-size: 0.95rem; line-height: 1.7; color: var(--muted); margin-bottom: 14px; }
+    .submit-intro ul { padding-left: 20px; color: var(--muted); font-size: 0.92rem; line-height: 2; }
+    .burgee-form { display: flex; flex-direction: column; gap: 16px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: 0.82rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; color: var(--navy); }
+    .form-group input, .form-group select, .form-group textarea {
+      padding: 10px 14px; border: 1px solid var(--border); border-radius: 8px;
+      font-family: 'Source Sans 3', sans-serif; font-size: 0.92rem; color: var(--text);
+      background: var(--cream); outline: none; transition: border-color 0.2s, background 0.2s;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--accent); background: var(--white); }
+    .form-group textarea { resize: vertical; min-height: 80px; }
+    .form-note { font-size: 0.78rem; color: var(--muted); }
+    .btn-submit {
+      padding: 13px 32px; background: var(--navy); color: var(--white);
+      border: none; border-radius: 8px; font-family: 'Source Sans 3', sans-serif;
+      font-size: 0.95rem; font-weight: 600; cursor: pointer; letter-spacing: 0.5px;
+      transition: background 0.2s, transform 0.1s; align-self: flex-start;
+    }
+    .btn-submit:hover { background: var(--mid); transform: translateY(-1px); }
+    .form-success { display: none; background: #eaf3de; border: 1px solid #639922; border-radius: 8px; padding: 16px 20px; color: #3B6D11; font-size: 0.92rem; font-weight: 600; }
+
+    /* ── FOOTER ── */
+    footer { background: var(--navy); color: rgba(255,255,255,0.45); padding: 40px 24px; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+    .footer-logo { opacity: 0.85; }
+    .footer-logo svg { width: 340px; height: auto; }
+    .footer-text { font-size: 0.95rem; line-height: 1.8; text-align: right; }
+    .footer-text a { color: var(--accent); text-decoration: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-inner { flex-direction: column; align-items: flex-start; gap: 8px; padding: 10px 16px; height: auto; }
+      .nav-logo svg { width: 253px; height: auto; }
+      .nav-links { width: 100%; display: flex; gap: 0; justify-content: space-between; }
+      .nav-links a { padding: 6px 10px; font-size: 0.82rem; }
+      .hero { padding: 32px 16px 28px; }
+      .hero-inner { flex-direction: column; gap: 24px; }
+      .hero-text h1 { font-size: 1.8rem; }
+      .hero-text p { font-size: 0.92rem; }
+      .hero-eyebrow { font-size: 0.75rem; }
+      .hero-stats { grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; padding-left: 0; }
+      .stat-n { font-size: 1.6rem; }
+      .stat-l { font-size: 0.7rem; }
+      .submit-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .list-location, .list-country { display: none; }
+      #catalog.grid { grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); }
+    }
+
+    @media (max-width: 420px) {
+      .nav-logo svg { width: 207px; }
+      .nav-links a { padding: 6px 7px; font-size: 0.78rem; }
+      .hero-text h1 { font-size: 1.5rem; }
+      .hero-stats { grid-template-columns: repeat(3, 1fr); }
+      #catalog.grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ CONTACT BAR ══════════════════════════════════════════════ -->
+<div class="contact-bar">
+  To update or remove a listing — email us at
+  <a href="mailto:admin@burgeeregister.org">admin@burgeeregister.org</a>
+</div>
+
+<!-- ══ NAV ══════════════════════════════════════════════════════ -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo" aria-label="Global Burgee Register">
+      <svg viewBox="0 0 480 72" xmlns="http://www.w3.org/2000/svg">
+        <line x1="18" y1="10" x2="18" y2="62" stroke="#BA7517" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="18" cy="10" r="2.5" fill="#EF9F27"/>
+        <clipPath id="nc"><path d="M18 18 L82 30 L70 36 L82 42 L18 54 Z"/></clipPath>
+        <path d="M18 18 L82 30 L70 36 L82 42 L18 54 Z" fill="#185FA5"/>
+        <rect x="18" y="31" width="65" height="11" fill="white" opacity="0.9" clip-path="url(#nc)"/>
+        <text x="48" y="38" text-anchor="middle" dominant-baseline="central" font-size="9" fill="#185FA5">⚓</text>
+        <line x1="96" y1="18" x2="96" y2="54" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+        <text x="108" y="28" font-family="Georgia,serif" font-size="20" font-weight="700" fill="white" dominant-baseline="central">Global Burgee Register</text>
+        <line x1="108" y1="44" x2="478" y2="44" stroke="#EF9F27" stroke-width="0.8"/>
+        <text x="108" y="58" font-family="Georgia,serif" font-size="10" letter-spacing="2.5" fill="rgba(255,255,255,0.65)" dominant-baseline="central">INTERNATIONAL YACHT CLUB DIRECTORY</text>
+      </svg>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#catalog-section">Register</a></li>
+      <li><a href="#submit" class="cta">Submit Burgee</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ══ HERO ═════════════════════════════════════════════════════ -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-eyebrow">Est. 2025 · Non-Commercial · Worldwide</div>
+      <h1>The world's burgees,<br><em>in one place.</em></h1>
+      <p>A free, non-commercial Register of yacht club burgees from every corner of the globe. Browse, search, and celebrate the rich traditions of sailing clubs worldwide.</p>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-n" id="hero-count">—</div>
+        <div class="stat-l">Clubs Listed</div>
+      </div>
+      <div class="stat">
+        <div class="stat-n" id="hero-countries">—</div>
+        <div class="stat-l">Countries</div>
+      </div>
+      <div class="stat">
+        <div class="stat-n">Free</div>
+        <div class="stat-l">Always</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ABOUT ═════════════════════════════════════════════════════ -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>About the Register</h2>
+      <p>What we are and why we exist</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="about-card-icon">🌍</div>
+        <h3>Our Mission</h3>
+        <p>To be the definitive reference for the visual heritage of yacht clubs worldwide — making their flags and burgees accessible as a free, non-commercial public resource.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-card-icon">📋</div>
+        <h3>The Register</h3>
+        <p>The living record of yacht club burgees worldwide — each entry sourced, verified, and continuously expanded to capture every corner of the global sailing community.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-card-icon">⚓</div>
+        <h3>What is a Burgee?</h3>
+        <p>A burgee is the distinctive pennant or flag flown by a yacht club — a unique symbol of its identity and tradition.</p>
+        <a href="about-burgees.html" style="display:inline-block;margin-top:14px;padding:7px 18px;background:var(--navy);color:var(--white);font-size:0.82rem;font-weight:600;border-radius:6px;text-decoration:none;letter-spacing:0.3px;transition:background 0.2s;" onmouseover="this.style.background='var(--mid)'" onmouseout="this.style.background='var(--navy)'">Learn more</a>
+      </div>
+      <div class="about-card">
+        <div class="about-card-icon">✉️</div>
+        <h3>Get Involved</h3>
+        <p>Is your club missing or needs updating? Submit your burgee using the form below or email us at <a href="mailto:info@burgeeregister.org" style="color:var(--mid);font-weight:600;">info@burgeeregister.org</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CATALOG ═══════════════════════════════════════════════════ -->
+<section id="catalog-section">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>Burgee Register</h2>
+      <p>Search and browse yacht club burgees from around the world</p>
+    </div>
+
+    <div class="controls">
+      <div class="search-wrap">
+        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="text" id="search" placeholder="Search club name, location…" autocomplete="off" />
+      </div>
+      <select id="filter-country"><option value="">All Countries</option></select>
+      <select id="filter-region"><option value="">All Regions</option></select>
+      <select id="sort-by">
+        <option value="name">Sort: A–Z</option>
+        <option value="country">Sort: Country</option>
+      </select>
+      <div class="view-toggle">
+        <button class="view-btn active" id="btn-grid" title="Grid view">⊞</button>
+        <button class="view-btn" id="btn-list" title="List view">☰</button>
+      </div>
+      <span id="results-count"></span>
+    </div>
+
+    <nav class="alpha-nav" id="alpha-nav" aria-label="Jump to letter"></nav>
+
+    <div id="loading">
+      <div class="spinner"></div>
+      <p>Loading burgee catalog…</p>
+    </div>
+
+    <div id="catalog" class="grid"></div>
+    <div id="empty-state">
+      <div class="empty-icon">🔍</div>
+      <p>No clubs match your search. Try different keywords.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SUBMIT ════════════════════════════════════════════════════ -->
+<section id="submit">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>Submit Your Burgee</h2>
+      <p>Help us grow the Register — add your club</p>
+    </div>
+    <div class="submit-grid">
+     <div class="submit-intro">
+        <h3>Is your club missing?</h3>
+        <p>We welcome submissions from yacht clubs, sailing associations, and power squadrons worldwide. All listings are free and non-commercial.</p>
+        <ul>
+          <li>Please provide as much detail as possible.</li>
+          <li>Submissions are reviewed before publishing.</li>
+        </ul>
+        <p style="margin-top:14px;">You can also email us directly at <a href="mailto:info@burgeeregister.org" style="color:var(--mid);font-weight:600;">info@burgeeregister.org</a></p>
+
+        <div style="margin-top:28px;padding-top:24px;border-top:1px solid var(--border);">
+          <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--navy);margin-bottom:8px;">What Qualifies for the Register</div>
+          <p style="font-size:0.92rem;color:var(--muted);line-height:1.7;margin-bottom:14px;">The GBR includes flags and burgees of recognized maritime organizations in documented use. All entries must meet the following requirements.</p>
+          <div style="background:var(--cream);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:8px;padding:14px 18px;margin-bottom:14px;">
+            <div style="font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;color:var(--navy);margin-bottom:8px;">Core Requirements</div>
+            <div style="font-size:0.88rem;color:var(--muted);line-height:2;">
+              <div>— Represents an organization, not an individual</div>
+              <div>— Distinct and consistent design</div>
+              <div>— Evidence of real-world use</div>
+              <div>— Identifiable organization, active or historical</div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div style="background:var(--cream);border:1px solid var(--border);border-radius:8px;padding:12px 14px;">
+              <div style="font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;color:var(--navy);margin-bottom:6px;">Included</div>
+              <ul style="font-size:0.85rem;color:var(--muted);line-height:1.9;padding-left:16px;">
+                <li>Yacht clubs</li>
+                <li>Sailing clubs</li>
+                <li>Boating associations</li>
+                <li>Maritime institutions</li>
+              </ul>
+            </div>
+            <div style="background:var(--cream);border:1px solid var(--border);border-radius:8px;padding:12px 14px;">
+              <div style="font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;color:var(--red);margin-bottom:6px;">Excluded</div>
+              <ul style="font-size:0.85rem;color:var(--muted);line-height:1.9;padding-left:16px;">
+                <li>Personal flags</li>
+                <li>Commercial branding</li>
+                <li>Event-specific flags</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <form class="burgee-form" action="https://formspree.io/f/xkoqeeoe" method="POST" enctype="multipart/form-data" onsubmit="handleSubmit(event)">
+<div class="form-group full">
+          <label for="club_name">Club Name *</label>
+          <input type="text" id="club_name" name="club_name" required placeholder="e.g. Annapolis Yacht Club" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+           <label for="country">Country *</label>
+            <input type="text" id="country" name="country" required placeholder="e.g. United States" />
+          </div>
+          <div class="form-group">
+            <label for="region">State / Province / Region</label>
+            <input type="text" id="region" name="region" placeholder="e.g. Maryland, Ontario, Cornwall" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="city">City</label>
+            <input type="text" id="city" name="city" placeholder="e.g. Newport" />
+          </div>
+          <div class="form-group">
+            <label for="year_founded">Year Founded</label>
+            <input type="number" id="year_founded" name="year_founded" placeholder="e.g. 1844" min="1600" max="2025" />
+          </div>
+        </div>
+        <div class="form-group full">
+          <label for="club_website">Club Website</label>
+          <input type="url" id="club_website" name="club_website" placeholder="https://..." />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="contact_name">Your Name *</label>
+            <input type="text" id="contact_name" name="contact_name" required placeholder="Your full name" />
+          </div>
+          <div class="form-group">
+            <label for="contact_email">Your Email *</label>
+            <input type="email" id="contact_email" name="contact_email" required placeholder="you@example.com" />
+          </div>
+        </div>
+        <div class="form-group full">
+          <div style="background:var(--cream);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:8px;padding:14px 18px;">
+            <div style="font-weight:600;font-size:0.92rem;color:var(--navy);margin-bottom:6px;">⚓ Burgee Image</div>
+            <div style="font-size:0.88rem;color:var(--muted);line-height:1.6;">Please email your burgee image directly to <a href="mailto:admin@burgeeregister.org" style="color:var(--mid);font-weight:600;">admin@burgeeregister.org</a> with your club name in the subject line. We accept JPG, PNG, GIF or SVG.</div>
+          </div>
+        </div>
+        <div class="form-success" id="form-success">
+          ✓ Thank you! Your submission has been received. We'll review it and add your burgee to the Register.
+        </div>
+       <p class="form-note" style="margin-top:8px; font-size:0.85rem; color:#444; font-weight:600;">Information submitted will be used solely to update the Global Burgee Register. Contact details will not be published or shared with third parties.</p>
+        <button type="submit" class="btn-submit">Submit Burgee →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ════════════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <svg viewBox="0 0 480 72" xmlns="http://www.w3.org/2000/svg">
+        <line x1="18" y1="10" x2="18" y2="62" stroke="#BA7517" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="18" cy="10" r="2.5" fill="#EF9F27"/>
+        <clipPath id="fc2"><path d="M18 18 L82 30 L70 36 L82 42 L18 54 Z"/></clipPath>
+        <path d="M18 18 L82 30 L70 36 L82 42 L18 54 Z" fill="#185FA5" opacity="0.7"/>
+        <rect x="18" y="31" width="65" height="11" fill="white" opacity="0.5" clip-path="url(#fc2)"/>
+        <text x="48" y="38" text-anchor="middle" dominant-baseline="central" font-size="9" fill="#185FA5">⚓</text>
+        <text x="108" y="28" font-family="Georgia,serif" font-size="20" font-weight="700" fill="rgba(255,255,255,0.75)" dominant-baseline="central">Global Burgee Register</text>
+        <line x1="108" y1="44" x2="478" y2="44" stroke="#BA7517" stroke-width="0.8" opacity="0.5"/>
+        <text x="108" y="58" font-family="Georgia,serif" font-size="10" letter-spacing="2.5" fill="rgba(255,255,255,0.45)" dominant-baseline="central">INTERNATIONAL YACHT CLUB DIRECTORY</text>
+      </svg>
+    </div>
+    <div class="footer-text">
+      <p>Non-commercial archive · <a href="mailto:admin@burgeeregister.org">admin@burgeeregister.org</a></p>
+      <p style="margin-top:4px">© 2025 burgeeregister.org · All burgee images remain property of their respective clubs.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ══ JAVASCRIPT ════════════════════════════════════════════════ -->
+<script>
+  let allClubs = [], viewMode = "grid", filterLetter = "", filterCountry = "", filterRegion = "", searchQuery = "", sortBy = "name";
+
+  async function loadData() {
+    try {
+      const resp = await fetch("burgees_data/clubs.json");
+      if (!resp.ok) throw new Error();
+      allClubs = await resp.json();
+    } catch(e) { allClubs = []; }
+    document.getElementById("loading").style.display = "none";
+    document.getElementById("hero-count").textContent = allClubs.length.toLocaleString();
+    const countryCount = new Set(allClubs.map(c => c.country).filter(Boolean)).size;
+    document.getElementById("hero-countries").textContent = countryCount + "+";
+    buildAlphaNav(); buildCountryFilter(); render();
+    if (window.location.hash) {
+      setTimeout(() => {
+        const el = document.querySelector(window.location.hash);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      }, 100);
+    }
+  }
+
+  function buildAlphaNav() {
+    const nav = document.getElementById("alpha-nav");
+    const letters = [...new Set(allClubs.map(c => c.name[0]?.toUpperCase()).filter(l => /[A-Z]/.test(l)))].sort();
+    const all = makeBtn("All", "");
+    all.classList.add("active");
+    nav.appendChild(all);
+    letters.forEach(l => nav.appendChild(makeBtn(l, l)));
+  }
+
+  function makeBtn(label, letter) {
+    const b = document.createElement("button");
+    b.className = "alpha-btn"; b.textContent = label;
+    b.addEventListener("click", () => {
+      document.querySelectorAll(".alpha-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); filterLetter = letter; render();
+    });
+    const selR = document.getElementById("filter-region");
+    selR.innerHTML = '<option value="">All Regions</option>';  
+    [...new Set(allClubs.map(c => c.region).filter(Boolean))].sort().forEach(r => {
+      const o = document.createElement("option");
+      o.value = r; o.textContent = r;
+      selR.appendChild(o);
+    });
+    return b;
+  }
+
+  function buildCountryFilter() {
+    const sel = document.getElementById("filter-country");
+    [...new Set(allClubs.map(c => c.country).filter(Boolean))].sort().forEach(c => {
+      const o = document.createElement("option"); o.value = c; o.textContent = c; sel.appendChild(o);
+    });
+  }
+
+  function filtered() {
+    let list = allClubs;
+    if (filterLetter) list = list.filter(c => c.name[0]?.toUpperCase() === filterLetter);
+    if (filterCountry) list = list.filter(c => c.country === filterCountry);
+    if (filterRegion) list = list.filter(c => c.region === filterRegion);
+    if (searchQuery) {
+      const q = searchQuery.toLowerCase();
+      list = list.filter(c => c.name.toLowerCase().includes(q) || (c.region||"").toLowerCase().includes(q) || (c.country||"").toLowerCase().includes(q));
+    }
+    if (sortBy === "country") {
+      list = [...list].sort((a,b) => {
+        const ca = (a.country||"zzz").toLowerCase();
+        const cb = (b.country||"zzz").toLowerCase();
+        return ca.localeCompare(cb) || a.name.localeCompare(b.name);
+      });
+    } else {
+      list = [...list].sort((a,b) => a.name.localeCompare(b.name));
+    }
+    return list;
+  }
+
+  function render() {
+    const clubs = filtered();
+    const cat = document.getElementById("catalog");
+    const empty = document.getElementById("empty-state");
+    document.getElementById("results-count").textContent = clubs.length.toLocaleString() + " clubs";
+    if (!clubs.length) { cat.innerHTML = ""; empty.style.display = "block"; return; }
+    empty.style.display = "none";
+    cat.className = viewMode;
+    cat.innerHTML = viewMode === "grid"
+      ? clubs.map(c => cardHTML(c)).join("")
+      : '<div class="list-row" style="font-weight:600;font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;background:#faf7f2;cursor:default"><div style="width:52px;flex-shrink:0"></div><div style="flex:1">Club</div><div style="width:180px;flex-shrink:0">Location</div><div style="width:120px;flex-shrink:0">Country</div><div>Website</div></div>' + clubs.map(c => rowHTML(c)).join("");
+  }
+
+  function imgSrc(c) {
+    if (c.burgee_local) return "burgees_data/" + c.burgee_local;
+    return null;
+  }
+
+  function flagHTML(c, size) {
+    const src = imgSrc(c);
+    const fb = size === "sm" ? "no-img-sm" : "no-img";
+    if (src) return `<img src="${esc(src)}" alt="${esc(c.name)} burgee" loading="lazy" class="burgee-img" data-fallback="${fb}" draggable="false" oncontextmenu="return false;" />`;
+    return `<span class="${fb}">🚩</span>`;
+  }
+
+  function cardHTML(c) {
+    const loc = [c.country, c.city, c.region].filter(Boolean).join(", ");
+    const flagImg = c.burgee_local && c.burgee_local.includes("crwflags.com");
+    return `<div class="club-card">
+      <div class="card-flag" style="position:relative;">${flagHTML(c,"lg")}${flagImg ? `<span style="position:absolute;bottom:5px;right:7px;font-size:9px;color:var(--muted);background:var(--card);padding:1px 4px;border-radius:3px;border:0.5px solid var(--border);opacity:0.85;">© FOTW</span>` : ""}<span class="wm">© burgeeregister.org</span></div>
+      <div class="card-body">
+        <div class="card-name">${esc(c.name)}</div>
+        ${loc ? `<div class="card-location">${esc(loc)}</div>` : ""}
+        ${c.year_founded ? `<div class="card-year">Est. ${c.year_founded}</div>` : `<div class="card-year"></div>`}
+        ${c.website ? `<div class="card-link"><a href="${esc(c.website)}" target="_blank" rel="noopener">Visit Website ↗</a></div>` : ""}
+      </div>
+    </div>`;
+  }
+
+  function rowHTML(c) {
+    const loc = [c.country, c.city, c.region].filter(Boolean).join(", ");
+    return `<div class="list-row">
+      <div class="list-flag">${flagHTML(c,"sm")}</div>
+      <div class="list-name">${esc(c.name)}</div>
+      <div class="list-location">${esc(loc)}</div>
+      <div class="list-country">${esc(c.country||"")}</div>
+      <div class="list-website">${c.website?`<a href="${esc(c.website)}" target="_blank" rel="noopener">Visit ↗</a>`:""}</div>
+    </div>`;
+  }
+
+  function esc(s) {
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+
+  document.addEventListener("error", e => {
+    if (e.target.classList?.contains("burgee-img")) {
+      const span = document.createElement("span");
+      span.className = e.target.dataset.fallback || "no-img";
+      span.textContent = "🚩";
+      e.target.parentNode.replaceChild(span, e.target);
+    }
+  }, true);
+
+  document.getElementById("search").addEventListener("input", e => { searchQuery = e.target.value.trim(); render(); });
+  document.getElementById("filter-country").addEventListener("change", e => { 
+    filterCountry = e.target.value; 
+    filterRegion = ""; 
+    const selR = document.getElementById("filter-region");
+    selR.innerHTML = '<option value="">All Regions</option>';
+    if (filterCountry) {
+      [...new Set(allClubs.filter(c => c.country === filterCountry).map(c => c.region).filter(Boolean))].sort().forEach(r => {
+        const o = document.createElement("option");
+        o.value = r; o.textContent = r;
+        selR.appendChild(o);
+      });
+    } else {
+      [...new Set(allClubs.map(c => c.region).filter(Boolean))].sort().forEach(r => {
+        const o = document.createElement("option");
+        o.value = r; o.textContent = r;
+        selR.appendChild(o);
+      });
+    }
+    render(); 
+  });
+  document.getElementById("filter-region").addEventListener("change", e => { filterRegion = e.target.value; render(); });
+  document.getElementById("sort-by").addEventListener("change", e => { sortBy = e.target.value; render(); });
+  document.getElementById("btn-grid").addEventListener("click", () => { viewMode="grid"; document.getElementById("btn-grid").classList.add("active"); document.getElementById("btn-list").classList.remove("active"); render(); });
+  document.getElementById("btn-list").addEventListener("click", () => { viewMode="list"; document.getElementById("btn-list").classList.add("active"); document.getElementById("btn-grid").classList.remove("active"); render(); });
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const form = e.target;
+    const data = new FormData(form);
+    fetch(form.action, { method:"POST", body:data, headers:{"Accept":"application/json"} })
+      .then(r => {
+        if (r.ok) {
+          form.reset();
+          document.getElementById("form-success").style.display = "block";
+          setTimeout(() => document.getElementById("form-success").style.display = "none", 6000);
+        }
+      })
+      .catch(() => alert("Something went wrong. Please email us directly at admin@burgeeregister.org"));
+  }
+
+  loadData();
+</script>
+
+</body>
+</html>
