@@ -26747,6 +26747,22 @@
     "slug": "terra-nova-yacht-club"
   },
   {
+    "name": "Test Club",
+    "slug": "test-club",
+    "website": "",
+    "country": "USA",
+    "city": "",
+    "region": "",
+    "burgee_local": "images/test-club.png",
+    "color_primary": "",
+    "color_secondary": "",
+    "color_tertiary": "",
+    "burgee_shape": "",
+    "symbols": "",
+    "has_border": "no",
+    "organization": ""
+  },
+  {
     "name": "Texas Corinthian Yacht Club",
     "website": "http://www.tcyc.org",
     "country": "United States",
