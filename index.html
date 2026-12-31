@@ -53,7 +53,7 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body { font-family: 'Source Sans 3', sans-serif; background: var(--cream); color: var(--text); }
-    #about, #catalog-section, #submit { scroll-margin-top: 120px; }
+    #about, #catalog-section, #submit, .club-card, .list-row { scroll-margin-top: 120px; }
 
     /* ── CONTACT BAR ── */
     .contact-bar {
@@ -628,12 +628,24 @@
     const countryCount = new Set(allClubs.map(c => c.country).filter(Boolean)).size;
     document.getElementById("hero-countries").textContent = countryCount + "+";
     buildAlphaNav(); buildCountryFilter(); render();
-    if (window.location.hash) {
-      setTimeout(() => {
-        const el = document.querySelector(window.location.hash);
-        if (el) el.scrollIntoView({ behavior: "smooth" });
-      }, 100);
+    if (window.location.hash) setTimeout(goToHash, 100);
+  }
+
+  // Club links: #slug, or #name-in-lowercase-with-hyphens as listed in sitemap.xml
+  function goToHash() {
+    let id = window.location.hash.slice(1);
+    try { id = decodeURIComponent(id); } catch(e) {}
+    if (!id) return;
+    let el = document.getElementById(id);
+    if (!el) {
+      const club = allClubs.find(c => nameSlug(c.name) === id);
+      el = club && document.getElementById(club.slug);
     }
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  }
+
+  function nameSlug(name) {
+    return name.toLowerCase().replace(/[^\p{L}\p{N} -]/gu, "").replace(/ /g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "");
   }
 
   function buildAlphaNav() {
@@ -718,7 +730,7 @@
   function cardHTML(c) {
     const loc = [c.country, c.city, c.region].filter(Boolean).join(", ");
     const flagImg = c.burgee_local && c.burgee_local.includes("crwflags.com");
-    return `<div class="club-card">
+    return `<div class="club-card" id="${esc(c.slug)}">
       <div class="card-flag" style="position:relative;">${flagHTML(c,"lg")}${flagImg ? `<span style="position:absolute;bottom:5px;right:7px;font-size:9px;color:var(--muted);background:var(--card);padding:1px 4px;border-radius:3px;border:0.5px solid var(--border);opacity:0.85;">© FOTW</span>` : ""}<span class="wm">© burgeeregister.org</span></div>
       <div class="card-body">
         <div class="card-name">${esc(c.name)}</div>
@@ -731,7 +743,7 @@
 
   function rowHTML(c) {
     const loc = [c.country, c.city, c.region].filter(Boolean).join(", ");
-    return `<div class="list-row">
+    return `<div class="list-row" id="${esc(c.slug)}">
       <div class="list-flag">${flagHTML(c,"sm")}</div>
       <div class="list-name">${esc(c.name)}</div>
       <div class="list-location">${esc(loc)}</div>
@@ -796,6 +808,7 @@
       .finally(() => { btn.disabled = false; });
   }
 
+  window.addEventListener("hashchange", goToHash);
   loadData();
 </script>
 
