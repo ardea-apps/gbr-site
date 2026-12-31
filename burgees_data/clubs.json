@@ -18214,22 +18214,6 @@
     "slug": "neenah-nodaway-yacht-club"
   },
   {
-    "name": "nelson",
-    "slug": "nelson",
-    "website": "",
-    "country": "USA",
-    "city": "",
-    "region": "",
-    "burgee_local": "images/nelson.png",
-    "color_primary": "",
-    "color_secondary": "",
-    "color_tertiary": "",
-    "burgee_shape": "",
-    "symbols": "",
-    "has_border": "no",
-    "organization": ""
-  },
-  {
     "name": "Nepean Sailing Club",
     "website": "http://www.nsc.ca/",
     "country": "Canada",
@@ -18591,22 +18575,6 @@
     "region": "",
     "burgee_local": "images/neyland-yacht-club.jpg",
     "slug": "neyland-yacht-club"
-  },
-  {
-    "name": "Ngarcez",
-    "slug": "ngarcez",
-    "website": "",
-    "country": "USA",
-    "city": "",
-    "region": "",
-    "burgee_local": "images/ngarcez.png",
-    "color_primary": "",
-    "color_secondary": "",
-    "color_tertiary": "",
-    "burgee_shape": "",
-    "symbols": "",
-    "has_border": "no",
-    "organization": ""
   },
   {
     "name": "Ngwe Yacht Club",
